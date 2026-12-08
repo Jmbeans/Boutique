@@ -56,6 +56,14 @@ class BoutiqueFlowTest extends TestCase
             ->assertSee('input.type = visible ? "text" : "password"', false);
     }
 
+    public function test_stylesheet_uses_forwarded_https_scheme(): void
+    {
+        $this->withHeader('X-Forwarded-Proto', 'https')
+            ->get('/')
+            ->assertOk()
+            ->assertSee('<link rel="stylesheet" href="https://localhost/styles.css"', false);
+    }
+
     public function test_password_reset_email_link_opens_reset_form_and_updates_password(): void
     {
         Notification::fake();

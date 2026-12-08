@@ -441,7 +441,6 @@
                   </button>
                 </span>
               </label>
-              <p class="meta">Choose any password you want; it does not need to match your email password.</p>
               <label class="auth-check"
                 ><input type="checkbox" id="registerTerms" required /> I agree
                 to the boutique terms and privacy notice</label

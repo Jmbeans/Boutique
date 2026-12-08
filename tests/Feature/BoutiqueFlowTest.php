@@ -32,6 +32,7 @@ class BoutiqueFlowTest extends TestCase
             ->assertSee(route('backoffice'), false)
             ->assertSee('id="gownPreviewDialog"', false)
             ->assertSee('id="gownPreviewImage"', false)
+            ->assertDontSee('Choose any password you want')
             ->assertDontSee('Private styling')
             ->assertDontSee('id="form"', false);
         $this->get(route('reservations.create'))
@@ -48,7 +49,6 @@ class BoutiqueFlowTest extends TestCase
             ->assertOk()
             ->assertSee('Welcome back')
             ->assertSee('Verify email and create account')
-            ->assertSee('Choose any password you want')
             ->assertSee('aria-controls="loginPassword"', false)
             ->assertSee('aria-controls="registerPassword"', false)
             ->assertSee('id="registerPasswordConfirmation"', false)

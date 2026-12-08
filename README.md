@@ -105,14 +105,20 @@ request is pending, moves in progress, or is completed/returned.
 Customers can request a password reset from the sign-in page. The reset email
 contains a link that expires after 60 minutes and can only be used once.
 
-To send mail through Gmail, enable 2-Step Verification on the sender account
-and create a Google App Password. Put the sender Gmail address and App Password
-in the local `.env` values `MAIL_USERNAME`, `MAIL_PASSWORD`, and
-`MAIL_FROM_ADDRESS`; keep `.env` out of source control. Also set `APP_URL` to
-the public website URL so account emails use the right site address.
-After changing mail settings, run `php artisan config:clear`. Gmail SMTP uses
-`MAIL_MAILER=smtp`, `MAIL_SCHEME=smtp`, `MAIL_HOST=smtp.gmail.com`, and
-`MAIL_PORT=587`.
+For local development, Gmail SMTP requires 2-Step Verification and a Google
+App Password. Set `MAIL_MAILER=smtp`, `MAIL_SCHEME=smtp`,
+`MAIL_HOST=smtp.gmail.com`, `MAIL_PORT=587`, `MAIL_USERNAME`,
+`MAIL_PASSWORD`, and `MAIL_FROM_ADDRESS` in the local `.env`; keep `.env` out of
+source control. Also set `APP_URL` to the public website URL so account emails
+use the right site address.
+
+Render Free web services block outbound SMTP ports 25, 465, and 587, so Gmail
+SMTP cannot send from this deployment. The Render blueprint uses Resend's HTTPS
+API instead. Create a Resend API key, verify a sender domain for production,
+and set `RESEND_KEY` and `MAIL_FROM_ADDRESS` in the Render service environment.
+Resend's onboarding sender is for testing to your own account; production
+customer emails require a verified sender domain. Set `MAIL_MAILER=resend`.
+After changing local mail settings, run `php artisan config:clear`.
 
 For Apache/XAMPP, point the site's document root to this project's `public`
 directory; do not serve the project root. Back up the database before applying

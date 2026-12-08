@@ -198,7 +198,7 @@ class BackOfficeController extends Controller
                 report($exception);
 
                 return response()->json([
-                    'error' => 'The customer was saved, but we could not send the verification code. Check the Gmail App Password in your mail settings.',
+                    'error' => 'The customer was saved, but we could not send the verification code. Check the email provider settings.',
                 ], 503);
             }
         }
@@ -235,7 +235,7 @@ class BackOfficeController extends Controller
                 report($exception);
 
                 return response()->json([
-                    'error' => 'The customer was updated, but we could not send the verification code. Check the Gmail App Password in your mail settings.',
+                    'error' => 'The customer was updated, but we could not send the verification code. Check the email provider settings.',
                 ], 503);
             }
         }
@@ -884,7 +884,7 @@ class BackOfficeController extends Controller
     private function emailWarning(?bool $sent): array
     {
         return $sent === false ? [
-            'email_warning' => 'The change was saved, but we could not send the email update. Check the Gmail App Password in the mail settings.',
+            'email_warning' => 'The change was saved, but we could not send the email update. Check the email provider settings.',
         ] : [];
     }
 

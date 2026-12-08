@@ -50,7 +50,7 @@ class EmailVerificationController extends Controller
             report($exception);
 
             return response()->json([
-                'error' => 'We could not send the verification code. Check the Gmail App Password in your mail settings, then try again.',
+                'error' => 'We could not send the verification code. Check the email provider settings and try again.',
             ], 503);
         }
 

@@ -114,7 +114,7 @@ class ApiController extends Controller
             report($exception);
 
             return response()->json([
-                'error' => 'We could not send the verification code. Check the Gmail App Password in your mail settings, then try again.',
+                'error' => 'We could not send the verification code. Check the email provider settings and try again.',
             ], 503);
         }
 
@@ -139,7 +139,7 @@ class ApiController extends Controller
             report($exception);
 
             return response()->json([
-                'error' => 'We could not send the verification code. Check the Gmail App Password in your mail settings, then try again.',
+                'error' => 'We could not send the verification code. Check the email provider settings and try again.',
             ], 503);
         }
 
@@ -268,7 +268,7 @@ class ApiController extends Controller
                 report($exception);
 
                 return response()->json([
-                    'error' => 'We could not send the password reset email. Check the Gmail App Password in your mail settings, then try again.',
+                    'error' => 'We could not send the password reset email. Check the email provider settings and try again.',
                 ], 503);
             }
         }
@@ -422,7 +422,7 @@ class ApiController extends Controller
             'id' => $reservation->id,
             'status' => $reservation->status,
             ...($emailSent === false ? [
-                'email_warning' => 'Your request was saved, but we could not send the email update. Check the Gmail App Password in the mail settings.',
+                'email_warning' => 'Your request was saved, but we could not send the email update. Check the email provider settings.',
             ] : []),
         ], 201);
     }

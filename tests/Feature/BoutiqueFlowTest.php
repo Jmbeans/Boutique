@@ -795,7 +795,7 @@ class BoutiqueFlowTest extends TestCase
             'password' => 'customer-password',
             'password_confirmation' => 'customer-password',
         ])->assertServiceUnavailable()
-            ->assertJsonPath('error', 'We could not send the verification code. Check the Gmail App Password in your mail settings, then try again.');
+            ->assertJsonPath('error', 'We could not send the verification code. Check the email provider settings and try again.');
 
         $response->assertDontSee('SMTP AUTH SECRET');
         $this->assertDatabaseMissing('users', ['email' => 'smtp-failure@example.com']);
@@ -854,7 +854,7 @@ class BoutiqueFlowTest extends TestCase
             'phone' => $customer->phone,
             'gownIds' => [0],
         ])->assertCreated()
-            ->assertJsonPath('email_warning', 'Your request was saved, but we could not send the email update. Check the Gmail App Password in the mail settings.');
+            ->assertJsonPath('email_warning', 'Your request was saved, but we could not send the email update. Check the email provider settings.');
 
         $response->assertDontSee('SMTP AUTH SECRET');
         $this->assertDatabaseHas('reservations', [

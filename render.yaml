@@ -1,0 +1,49 @@
+services:
+  - type: web
+    name: rm-boutique
+    runtime: docker
+    plan: free
+    healthCheckPath: /
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: false
+      - key: APP_KEY
+        sync: false
+      - key: APP_URL
+        sync: false
+      - key: DB_CONNECTION
+        value: pgsql
+      - key: DB_HOST
+        fromDatabase:
+          name: rm-boutique-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: rm-boutique-db
+          property: port
+      - key: DB_DATABASE
+        fromDatabase:
+          name: rm-boutique-db
+          property: database
+      - key: DB_USERNAME
+        fromDatabase:
+          name: rm-boutique-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: rm-boutique-db
+          property: password
+      - key: SESSION_DRIVER
+        value: database
+      - key: CACHE_STORE
+        value: database
+      - key: QUEUE_CONNECTION
+        value: sync
+      - key: MAIL_MAILER
+        value: smtp
+
+databases:
+  - name: rm-boutique-db
+    plan: free
